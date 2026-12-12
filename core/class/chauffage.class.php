@@ -223,7 +223,7 @@ class chauffage extends eqLogic {
 		log::add("chauffage","debug",sprintf(__("nextSchedule:   %s %4.1f°c",__FILE__),$nextSchedule['key'],$nextSchedule['consigne']));
 		log::add("chauffage","debug",sprintf(__("consigne brute:       %4.1f°C",__FILE__),$consigne));
 		if ($consigne < $nextSchedule['consigne']) {
-			$gradiant = is_numeric($zone[gradiant]) ? $zone['gradiant'] : 0;
+			$gradiant = is_numeric($zone[$gradiant]) ? $zone['gradiant'] : 0;
 			log::add("chauffage","debug","gradiant: " . $gradiant);
 			$timeToNext = $this->timeDiff($keyNow, $nextSchedule['key']);
 			log::add("chauffage","debug",sprintf(__("Temps avant prochaine consigne: %s minutes",__FILE__),$timeToNext));
